@@ -188,7 +188,7 @@ curl -X POST "http://localhost:8000/api/v1/query" \
 
 ## Testing
 
-### Automated Test
+### Automated Document Upload & Query Test
 ```bash
 # Upload sample documents and test queries
 python scripts/test_upload.py
@@ -199,6 +199,32 @@ This script:
 - Tests Marathi, Hindi, and English queries
 - Demonstrates hybrid retrieval
 - Shows citation generation
+
+### Comprehensive Evaluation
+```bash
+# Run evaluation on 60+ test questions
+python scripts/run_evaluation.py
+```
+
+This runs:
+- 60+ questions across all languages
+- Retrieval metrics (Recall@K, MRR, nDCG)
+- Generation metrics (Faithfulness, Answer Relevance)
+- Detailed report with breakdowns
+
+**See [EVALUATION.md](EVALUATION.md) for complete evaluation documentation.**
+
+### Ablation Study
+```bash
+# Compare retrieval strategies
+python scripts/ablation_study.py
+```
+
+Compares:
+- BM25 only (lexical)
+- Dense only (semantic)
+- Hybrid (BM25 + Dense + RRF) [current]
+- Future: Hybrid + Reranker
 
 ### Sample Documents
 Located in `tests/sample_documents/`:
@@ -309,20 +335,23 @@ docker-compose up
 ## Roadmap
 
 ### Completed ✅
-- [x] Core LangGraph pipeline
-- [x] Hybrid retrieval (BM25 + dense)
+- [x] Core LangGraph pipeline with 9 nodes
+- [x] Hybrid retrieval (BM25 + dense + RRF)
 - [x] Language detection (Marathi/Hindi/English)
 - [x] Document ingestion (PDF/TXT)
 - [x] Evidence-based generation
 - [x] Citation tracking
 - [x] API endpoints
-- [x] Sample documents
+- [x] Sample documents (3 multilingual)
+- [x] **Evaluation framework with 60+ questions**
+- [x] **10+ metrics (Recall@K, MRR, nDCG, Faithfulness)**
+- [x] **Ablation study infrastructure**
 
 ### In Progress 🚧
 - [ ] Reranker model (cross-encoder)
 - [ ] Romanized Marathi transliteration
 - [ ] LLM-based claim verification
-- [ ] Evaluation benchmark dataset
+- [ ] Benchmark result analysis
 
 ### Planned 📋
 - [ ] Document relationship detection (TRANSLATION_OF, AMENDS, SUPERSEDES)
