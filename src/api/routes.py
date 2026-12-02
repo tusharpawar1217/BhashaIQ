@@ -2,14 +2,17 @@
 
 import time
 from datetime import datetime
+from typing import List, Optional
 
-from fastapi import APIRouter, Depends, File, Form, HTTPException, UploadFile
+from fastapi import APIRouter, Depends, File, Form, HTTPException, Query, UploadFile
 from sqlalchemy.orm import Session
 
 from src.agents.graph import get_graph
 from src.agents.state import Citation, create_initial_state
 from src.api.schemas import (
     CitationResponse,
+    DocumentListResponse,
+    DocumentResponse,
     DocumentUploadRequest,
     DocumentUploadResponse,
     HealthResponse,
@@ -131,29 +134,187 @@ async def upload_document(
                 detail="Only PDF and TXT files are supported"
             )
         
+        # Validate file size
+        from src.core.config import get_settings
+        settings = get_settings()
+        max_size = settings.max_upload_size_mb * 1024 * 1024
+        
         # Read file content
         content = await file.read()
         
-        # TODO: Implement document processing pipeline
-        # 1. Extract text (PDF/TXT)
-        # 2. Detect language
-        # 3. Chunk text
-        # 4. Generate embeddings
-        # 5. Store in database
+        if len(content) > max_size:
+            raise HTTPException(
+                status_code=400,
+                detail=f"File too large. Max size: {settings.max_upload_size_mb}MB"
+            )
         
-        # Placeholder response
-        return DocumentUploadResponse(
-            document_id=1,
-            title=title or file.filename,
-            language="mr",
-            chunk_count=0,
-            status="pending",
-            message="Document upload feature coming soon. Pipeline under development."
+        # Parse language hint
+        language_hint = None
+        if language:
+            from src.language.detector import Language
+            try:
+                language_hint = Language(language)
+            except ValueError:
+                logger.warning("invalid_language_hint", language=language)
+        
+        # Process document through pipeline
+        with get_db() as db:
+            from src.ingestion.pipeline import DocumentIngestionPipeline
+            
+            pipeline = DocumentIngestionPipeline(db)
+            
+            document_id = pipeline.ingest_document(
+                file_content=content,
+                filename=file.filename,
+                title=title,
+                source_url=source_url,
+                source_type=source_type,
+                language_hint=language_hint,
+                department=department,
+            )
+            
+            # Get document info
+            from src.database.models import Document
+            doc = db.query(Document).filter(Document.id == document_id).first()
+            
+            chunk_count = len(doc.chunks) if doc else 0
+            detected_lang = doc.language if doc else "unknown"
+        
+        logger.info(
+            "document_upload_completed",
+            document_id=document_id,
+            chunks=chunk_count
         )
         
+        return DocumentUploadResponse(
+            document_id=document_id,
+            title=title or file.filename,
+            language=detected_lang,
+            chunk_count=chunk_count,
+            status="indexed",
+            message=f"Document successfully processed and indexed with {chunk_count} chunks."
+        )
+        
+    except HTTPException:
+        raise
     except Exception as e:
         logger.error("document_upload_failed", error=str(e), filename=file.filename)
         raise HTTPException(status_code=500, detail=f"Upload failed: {str(e)}")
+
+
+@router.get("/documents", response_model=DocumentListResponse)
+async def list_documents(
+    language: Optional[str] = Query(None, description="Filter by language (mr/hi/en)"),
+    source_type: Optional[str] = Query(None, description="Filter by source type"),
+    limit: int = Query(20, ge=1, le=100, description="Number of documents"),
+    offset: int = Query(0, ge=0, description="Pagination offset"),
+):
+    """List indexed documents.
+    
+    Args:
+        language: Optional language filter
+        source_type: Optional source type filter
+        limit: Number of results
+        offset: Pagination offset
+        
+    Returns:
+        List of documents with metadata
+    """
+    with get_db() as db:
+        from src.database.models import Document
+        
+        query = db.query(Document)
+        
+        if language:
+            query = query.filter(Document.language == language)
+        
+        if source_type:
+            query = query.filter(Document.source_type == source_type)
+        
+        total = query.count()
+        
+        documents = query.order_by(Document.created_at.desc()).offset(offset).limit(limit).all()
+        
+        doc_responses = [
+            DocumentResponse(
+                id=doc.id,
+                title=doc.title,
+                language=doc.language,
+                source_type=doc.source_type,
+                source_url=doc.source_url,
+                department=doc.department,
+                published_date=doc.published_date,
+                chunk_count=len(doc.chunks),
+                word_count=doc.word_count,
+                created_at=doc.created_at,
+            )
+            for doc in documents
+        ]
+        
+        return DocumentListResponse(
+            documents=doc_responses,
+            total=total,
+            limit=limit,
+            offset=offset
+        )
+
+
+@router.get("/documents/{document_id}", response_model=DocumentResponse)
+async def get_document(document_id: int):
+    """Get document details by ID.
+    
+    Args:
+        document_id: Document ID
+        
+    Returns:
+        Document metadata
+    """
+    with get_db() as db:
+        from src.database.models import Document
+        
+        doc = db.query(Document).filter(Document.id == document_id).first()
+        
+        if not doc:
+            raise HTTPException(status_code=404, detail="Document not found")
+        
+        return DocumentResponse(
+            id=doc.id,
+            title=doc.title,
+            language=doc.language,
+            source_type=doc.source_type,
+            source_url=doc.source_url,
+            department=doc.department,
+            published_date=doc.published_date,
+            chunk_count=len(doc.chunks),
+            word_count=doc.word_count,
+            created_at=doc.created_at,
+        )
+
+
+@router.delete("/documents/{document_id}")
+async def delete_document(document_id: int):
+    """Delete a document and its chunks.
+    
+    Args:
+        document_id: Document ID
+        
+    Returns:
+        Success message
+    """
+    with get_db() as db:
+        from src.database.models import Document
+        
+        doc = db.query(Document).filter(Document.id == document_id).first()
+        
+        if not doc:
+            raise HTTPException(status_code=404, detail="Document not found")
+        
+        db.delete(doc)
+        db.commit()
+        
+        logger.info("document_deleted", document_id=document_id)
+        
+        return {"status": "deleted", "document_id": document_id}
 
 
 @router.get("/health", response_model=HealthResponse)

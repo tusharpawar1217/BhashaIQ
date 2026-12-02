@@ -1,0 +1,104 @@
+Government of Maharashtra - Digital India Initiative 2026
+
+Title: Maharashtra State Digital Infrastructure Policy
+
+Department: Information Technology Department
+Publication Date: January 20, 2026
+Reference Number: IT/2026/020
+
+The Government of Maharashtra has announced a comprehensive Digital Infrastructure Policy aimed at transforming the state into a digitally empowered society. This policy outlines the following key initiatives:
+
+1. High-Speed Internet Connectivity
+The government will ensure high-speed broadband connectivity to all villages and towns across the state. Under this initiative:
+- Fiber optic cables will be laid to connect 45,000 villages
+- Free Wi-Fi hotspots will be established in 500 public locations
+- Budget allocation: ₹2,500 crores
+
+2. Digital Literacy Program
+A state-wide digital literacy program will be launched to train citizens in basic computer and internet skills:
+- Target: Train 10 million citizens over the next 3 years
+- Special focus on rural areas, women, and senior citizens
+- Training centers will be established in each taluka
+- Certification will be provided upon course completion
+
+3. E-Governance Services
+All government services will be digitized and made available online:
+- Birth and death certificates
+- Property registration
+- Business licenses and permits
+- Tax payments and filings
+- Citizen grievance redressal system
+- Mobile app for 100+ government services
+
+4. Smart City Development
+Five cities will be developed as smart cities with advanced digital infrastructure:
+- Cities: Mumbai, Pune, Nagpur, Aurangabad, Nashik
+- Implementation: IoT sensors, intelligent traffic management, smart utilities
+- Investment: ₹5,000 crores
+
+5. Cyber Security Framework
+A robust cyber security framework will be established to protect digital infrastructure:
+- State Cyber Security Operations Center (CSOC)
+- 24/7 monitoring and incident response
+- Regular security audits of government systems
+- Cyber security awareness programs for citizens
+
+6. Start-up and Innovation Support
+The government will support technology start-ups through:
+- Maharashtra Innovation Fund: ₹500 crores
+- Incubation centers in 10 cities
+- Mentorship programs and networking events
+- Tax incentives for tech companies
+
+7. Digital Payment Infrastructure
+Promotion of digital payments through:
+- Subsidy on digital payment transactions
+- Installation of 50,000 PoS machines in rural areas
+- Awareness campaigns on UPI and digital wallets
+- Cashless villages initiative
+
+8. Cloud Infrastructure
+State Data Center and Cloud infrastructure for government departments:
+- Centralized data storage and management
+- Disaster recovery and backup systems
+- Scalable cloud services for all departments
+- Investment: ₹800 crores
+
+9. Digital Health Records
+Implementation of Electronic Health Records (EHR) system:
+- Unique health ID for every citizen
+- Digital medical records accessible across hospitals
+- Telemedicine services in rural areas
+- Integration with Ayushman Bharat scheme
+
+10. Education Technology
+Digital transformation of education sector:
+- Smart classrooms in 10,000 schools
+- Online learning platforms
+- Digital library access
+- Teacher training on EdTech tools
+
+Implementation Timeline:
+- Phase 1 (2026-2027): Infrastructure development and pilot projects
+- Phase 2 (2027-2028): State-wide rollout of digital services
+- Phase 3 (2028-2029): Complete digitization and optimization
+
+Monitoring and Evaluation:
+A State Digital Transformation Committee headed by the Chief Secretary will monitor progress. Quarterly reviews will be conducted, and a public dashboard will display real-time implementation status.
+
+Expected Outcomes:
+- Improved government service delivery
+- Enhanced citizen engagement
+- Economic growth through digital economy
+- Job creation in IT sector
+- Better quality of life through smart solutions
+
+This policy aligns with the Government of India's Digital India vision and aims to position Maharashtra as a leading digital state in the country.
+
+For more information:
+Information Technology Department
+Government of Maharashtra
+Mantralaya, Mumbai 400032
+Phone: 022-22024567
+Email: itdept@maharashtra.gov.in
+Website: www.maharashtradigital.gov.in

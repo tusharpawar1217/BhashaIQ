@@ -80,3 +80,27 @@ class HealthResponse(BaseModel):
     service: str
     version: str
     timestamp: datetime
+
+
+class DocumentResponse(BaseModel):
+    """Document metadata response."""
+    
+    id: int
+    title: str
+    language: str
+    source_type: str
+    source_url: Optional[str]
+    department: Optional[str]
+    published_date: Optional[datetime]
+    chunk_count: int
+    word_count: Optional[int]
+    created_at: datetime
+
+
+class DocumentListResponse(BaseModel):
+    """List of documents with pagination."""
+    
+    documents: List[DocumentResponse]
+    total: int
+    limit: int
+    offset: int
