@@ -8,6 +8,42 @@ A production-grade multilingual RAG system for understanding government document
 [![FastAPI](https://img.shields.io/badge/FastAPI-Latest-green.svg)](https://fastapi.tiangolo.com/)
 [![PostgreSQL](https://img.shields.io/badge/PostgreSQL-14+-blue.svg)](https://www.postgresql.org/)
 [![pgvector](https://img.shields.io/badge/pgvector-0.5+-purple.svg)](https://github.com/pgvector/pgvector)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
+[![Docker](https://img.shields.io/badge/Docker-Ready-brightgreen.svg)](https://www.docker.com/)
+
+**[📖 Quick Start](QUICKSTART.md)** | **[🚀 Deployment Guide](DEPLOYMENT.md)** | **[📊 Evaluation](EVALUATION.md)** | **[📚 API Docs](http://localhost:8000/docs)**
+
+---
+
+## 🌟 Highlights
+
+- ✅ **60+ Test Questions** with comprehensive evaluation
+- ✅ **10+ Retrieval Metrics** (Recall@K, MRR, nDCG, MAP)
+- ✅ **Production-Ready** with Docker & CI/CD
+- ✅ **6,000+ Lines** of quality code
+- ✅ **Full Documentation** (Setup, Deployment, Evaluation)
+- ✅ **Research-Grade** methodology
+
+---
+
+## 🚀 Quick Start (5 Minutes)
+
+### Docker (Recommended)
+```bash
+git clone https://github.com/tusharpawar1217/BhashaIQ.git
+cd BhashaIQ
+cp .env.example .env
+# Add your OPENAI_API_KEY to .env
+docker-compose up -d
+```
+
+### Test the System
+```bash
+# Upload sample documents and run queries
+python scripts/demo_interactive.py
+```
+
+**[📖 Detailed Quick Start Guide](QUICKSTART.md)**
 
 ---
 
