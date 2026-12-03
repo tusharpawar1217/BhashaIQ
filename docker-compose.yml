@@ -1,0 +1,43 @@
+version: '3.8'
+
+services:
+  # PostgreSQL with pgvector
+  db:
+    image: ankane/pgvector:latest
+    environment:
+      POSTGRES_USER: bhashaiq_user
+      POSTGRES_PASSWORD: bhashaiq_password
+      POSTGRES_DB: bhashaiq
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U bhashaiq_user"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # BhashaIQ API
+  api:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      - DATABASE_URL=postgresql://bhashaiq_user:bhashaiq_password@db:5432/bhashaiq
+      - OPENAI_API_KEY=${OPENAI_API_KEY}
+      - LOG_LEVEL=INFO
+    depends_on:
+      db:
+        condition: service_healthy
+    volumes:
+      - ./logs:/app/logs
+      - ./evaluation_results:/app/evaluation_results
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+volumes:
+  postgres_data:
