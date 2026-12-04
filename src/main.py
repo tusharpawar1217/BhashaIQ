@@ -15,3 +15,13 @@ app.state.description_ = ""
 async def root():
     """Root endpoint to verify API is running."""
     return {"message": "Adaptive RAG API is running"}
+
+
+@app.get("/health")
+async def health():
+    """Health check endpoint for Docker and monitoring."""
+    return {
+        "status": "healthy",
+        "service": "adaptive-rag",
+        "version": "1.0.0"
+    }
