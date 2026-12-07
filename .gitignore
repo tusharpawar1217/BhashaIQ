@@ -1,2 +1,35 @@
 venv/
 .env
+
+# Python cache
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+*.egg-info/
+dist/
+build/
+
+# IDEs
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Documentation files (keep only README.md)
+*.md
+!README.md
+
+# Logs
+*.log
+logs/
+
+# Data
+data/
+*.db
+*.sqlite

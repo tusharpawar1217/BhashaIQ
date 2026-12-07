@@ -13,7 +13,179 @@ The system intelligently adapts its retrieval strategy based on query type, util
 
 ---
 
-## 🎯 Key Features
+## 🚀 Quick Start (5 Minutes)
+
+### Prerequisites
+- ✅ Python 3.9+ (You need this)
+- ✅ Docker Desktop (Recommended)
+- ✅ OpenAI API Key ([Get one here](https://platform.openai.com/api-keys))
+
+### Setup Steps
+
+#### Step 1: Get OpenAI API Key (2 minutes)
+1. Go to: **https://platform.openai.com/api-keys**
+2. Sign up or log in
+3. Click **"Create new secret key"**
+4. Name it: `Adaptive-RAG-Key`
+5. **Copy the key** (starts with `sk-proj-...`)
+6. ⚠️ **Save it immediately** - you can't see it again!
+7. Add credits: https://platform.openai.com/account/billing (minimum $5)
+
+**Cost:** ~$0.0001 per query (very cheap!)
+
+#### Step 2: Configure Environment (1 minute)
+```powershell
+# Copy template
+Copy-Item .env.example .env
+
+# Edit .env
+notepad .env
+```
+
+**Add your API key:**
+```env
+OPENAI_API_KEY=sk-proj-YOUR_ACTUAL_KEY_HERE
+```
+
+**Save and close** (Ctrl+S, Alt+F4)
+
+#### Step 3: Start with Docker (2 minutes)
+```powershell
+# Start all services (MongoDB, API, Streamlit)
+docker-compose up -d
+
+# Wait 15 seconds for services to start
+```
+
+#### Step 4: Access Application
+Open browser: **http://localhost:8501**
+
+**That's it!** 🎉
+
+---
+
+## 🔑 API Keys Setup Guide
+
+### Required: OpenAI API Key
+
+**Where to get:**
+1. Visit: https://platform.openai.com/api-keys
+2. Create account (free)
+3. Click "Create new secret key"
+4. Copy the key (format: `sk-proj-xxxxxxxxxxxxx`)
+5. Add to `.env` file
+
+**Add credits:**
+1. Go to: https://platform.openai.com/account/billing
+2. Add payment method
+3. Add minimum $5 credit
+4. Wait 2-3 minutes for activation
+
+**Pricing (GPT-4o-mini):**
+- Input: $0.150 per 1M tokens
+- Output: $0.600 per 1M tokens
+- **Per query cost:** ~$0.0001 (0.01 cents)
+- **1000 queries:** ~$0.10
+
+### Optional: Tavily API Key (Web Search)
+
+**Where to get:**
+1. Visit: https://tavily.com
+2. Sign up (free tier available)
+3. Copy API key from dashboard
+4. Add to `.env`: `TAVILY_API_KEY=tvly-xxxxx`
+
+**Note:** System works without Tavily (uses indexed docs + general LLM)
+
+---
+
+## 🚀 Quick Start (5 Minutes)
+
+### Prerequisites
+- ✅ Python 3.9+ (You need this)
+- ✅ Docker Desktop (Recommended)
+- ✅ OpenAI API Key ([Get one here](https://platform.openai.com/api-keys))
+
+### Setup Steps
+
+#### Step 1: Get OpenAI API Key (2 minutes)
+1. Go to: **https://platform.openai.com/api-keys**
+2. Sign up or log in
+3. Click **"Create new secret key"**
+4. Name it: `Adaptive-RAG-Key`
+5. **Copy the key** (starts with `sk-proj-...`)
+6. ⚠️ **Save it immediately** - you can't see it again!
+7. Add credits: https://platform.openai.com/account/billing (minimum $5)
+
+**Cost:** ~$0.0001 per query (very cheap!)
+
+#### Step 2: Configure Environment (1 minute)
+```powershell
+# Copy template
+Copy-Item .env.example .env
+
+# Edit .env
+notepad .env
+```
+
+**Add your API key:**
+```env
+OPENAI_API_KEY=sk-proj-YOUR_ACTUAL_KEY_HERE
+```
+
+**Save and close** (Ctrl+S, Alt+F4)
+
+#### Step 3: Start with Docker (2 minutes)
+```powershell
+# Start all services (MongoDB, API, Streamlit)
+docker-compose up -d
+
+# Wait 15 seconds for services to start
+```
+
+#### Step 4: Access Application
+Open browser: **http://localhost:8501**
+
+**That's it!** 🎉
+
+---
+
+## 🔑 API Keys Setup Guide
+
+### Required: OpenAI API Key
+
+**Where to get:**
+1. Visit: https://platform.openai.com/api-keys
+2. Create account (free)
+3. Click "Create new secret key"
+4. Copy the key (format: `sk-proj-xxxxxxxxxxxxx`)
+5. Add to `.env` file
+
+**Add credits:**
+1. Go to: https://platform.openai.com/account/billing
+2. Add payment method
+3. Add minimum $5 credit
+4. Wait 2-3 minutes for activation
+
+**Pricing (GPT-4o-mini):**
+- Input: $0.150 per 1M tokens
+- Output: $0.600 per 1M tokens
+- **Per query cost:** ~$0.0001 (0.01 cents)
+- **1000 queries:** ~$0.10
+
+### Optional: Tavily API Key (Web Search)
+
+**Where to get:**
+1. Visit: https://tavily.com
+2. Sign up (free tier available)
+3. Copy API key from dashboard
+4. Add to `.env`: `TAVILY_API_KEY=tvly-xxxxx`
+
+**Note:** System works without Tavily (uses indexed docs + general LLM)
+
+---
+
+## 🏗️ Architecture
 
 ### 🧠 Intelligent Query Routing
 - **Adaptive Classification**: Automatically routes queries to the most appropriate processing pipeline
@@ -257,8 +429,8 @@ Form Data:
 
 ```bash
 # Clone the repository
-git clone https://github.com/dhruvsinghal09/Adaptive-Rag.git
-cd AdaptiveRag
+git clone https://github.com/tusharpawar1217/Adaptive-Rag-Resume-QA.git
+cd Adaptive-Rag-Resume-QA
 
 # Create virtual environment
 python -m venv venv
@@ -270,44 +442,81 @@ pip install -r requirements.txt
 
 ### 3. Environment Configuration
 
-Create a `.env` file in the project root:
+**Copy the template:**
+```powershell
+Copy-Item .env.example .env
+```
 
+**Edit `.env` file:**
 ```env
-# OpenAI Configuration
-OPENAI_API_KEY=your_openai_api_key_here
+# OpenAI Configuration (REQUIRED!)
+OPENAI_API_KEY=sk-proj-YOUR_ACTUAL_KEY_HERE
 
-# Tavily Search Configuration
+# Tavily Search Configuration (OPTIONAL)
 TAVILY_API_KEY=your_tavily_api_key_here
 
-# Qdrant Configuration
+# Qdrant Configuration (OPTIONAL - uses FAISS by default)
 QDRANT_URL=http://localhost:6333
 QDRANT_API_KEY=your_qdrant_api_key
-QDRANT_CODE_COLLECTION=code_documents
-QDRANT_DOCS_COLLECTION=documents
 
-# MongoDB Configuration
-MONGODB_URL=mongodb://localhost:27017
+# MongoDB Configuration (AUTO-CONFIGURED in Docker)
+MONGODB_URL=mongodb://mongodb:27017
 MONGODB_DB_NAME=adaptive_rag
+
+# Application Settings (OPTIONAL - defaults work fine)
+LOG_LEVEL=INFO
+CHUNK_SIZE=1000
+CHUNK_OVERLAP=150
 ```
+
+**What you MUST change:**
+- ✅ `OPENAI_API_KEY` - Get from https://platform.openai.com/api-keys
+
+**What's optional:**
+- `TAVILY_API_KEY` - Only if you want web search
+- `QDRANT_URL` - System uses FAISS by default (no external DB needed)
+- `MONGODB_URL` - Docker handles this automatically
 
 ### 4. Running the Application
 
-**Start FastAPI Backend:**
+#### Option A: Docker (Recommended - Easiest)
+
+```powershell
+# Start all services (MongoDB, API, Streamlit)
+docker-compose up -d
+
+# Check status
+docker-compose ps
+
+# View logs
+docker-compose logs -f
+
+# Stop services
+docker-compose down
+```
+
+**Access:**
+- 🌐 **Web Interface:** http://localhost:8501
+- 📚 **API Docs:** http://localhost:8000/docs
+- ❤️ **Health Check:** http://localhost:8000/health
+
+#### Option B: Manual Start (Local Development)
+
+**Terminal 1 - Start FastAPI Backend:**
 ```bash
-# Terminal 1: Run FastAPI server
 python -m uvicorn src.main:app --reload --host 0.0.0.0 --port 8000
 ```
 
-**Start Streamlit Frontend:**
+**Terminal 2 - Start Streamlit Frontend:**
 ```bash
-# Terminal 2: Run Streamlit app
 streamlit run streamlit_app/home.py
 ```
 
-**Access the Application:**
+**Access:**
 - Web Interface: http://localhost:8501
 - API Documentation: http://localhost:8000/docs
-- ReDoc Documentation: http://localhost:8000/redoc
+
+**Note:** You'll need MongoDB running separately for manual setup.
 
 ### 5. Example Usage
 
