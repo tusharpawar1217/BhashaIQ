@@ -1,0 +1,80 @@
+════════════════════════════════════════════════════════════════
+ COPY AND PASTE THESE COMMANDS IN POWERSHELL
+════════════════════════════════════════════════════════════════
+
+STEP 1: Navigate to project
+────────────────────────────────────────────────────────────────
+cd "C:\Users\pawar\OneDrive\Desktop\Rag Based project learning\Adaptive-Rag"
+
+
+STEP 2: Start services
+────────────────────────────────────────────────────────────────
+docker-compose up -d --build
+
+
+STEP 3: Wait for services (copy this too)
+────────────────────────────────────────────────────────────────
+Start-Sleep -Seconds 60
+
+
+STEP 4: Check status
+────────────────────────────────────────────────────────────────
+docker-compose ps
+
+
+STEP 5: Open browser
+────────────────────────────────────────────────────────────────
+start http://localhost:8501
+
+
+════════════════════════════════════════════════════════════════
+ OR USE THIS SINGLE COMMAND (EASIEST)
+════════════════════════════════════════════════════════════════
+
+cd "C:\Users\pawar\OneDrive\Desktop\Rag Based project learning\Adaptive-Rag" ; docker-compose up -d --build ; Start-Sleep -Seconds 60 ; docker-compose ps ; start http://localhost:8501
+
+
+════════════════════════════════════════════════════════════════
+ TROUBLESHOOTING
+════════════════════════════════════════════════════════════════
+
+If you see errors:
+
+1. Check Docker is running
+   docker version
+
+2. View logs
+   docker-compose logs
+
+3. Clean restart
+   docker-compose down
+   docker-compose up -d --build
+
+4. Check if ports are free
+   netstat -ano | findstr "8501 8000 27017"
+
+
+════════════════════════════════════════════════════════════════
+ WHAT SHOULD HAPPEN
+════════════════════════════════════════════════════════════════
+
+After running docker-compose up -d --build you should see:
+✓ Creating network
+✓ Creating mongodb container
+✓ Building api
+✓ Building streamlit
+✓ Starting mongodb
+✓ Starting api
+✓ Starting streamlit
+
+Then after 60 seconds, docker-compose ps should show:
+  mongodb     running   27017/tcp
+  api         running   8000/tcp
+  streamlit   running   8501/tcp
+
+Then browser opens to: http://localhost:8501
+
+
+════════════════════════════════════════════════════════════════
+ START NOW: Open PowerShell and copy the commands above!
+════════════════════════════════════════════════════════════════

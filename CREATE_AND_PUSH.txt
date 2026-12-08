@@ -1,0 +1,103 @@
+════════════════════════════════════════════════════════════════
+ 🚀 CREATE YOUR OWN ADAPTIVE-RAG REPOSITORY
+════════════════════════════════════════════════════════════════
+
+CURRENT STATUS:
+❌ Push failed - you're trying to push to someone else's repo
+✅ All your changes are saved locally
+✅ 3 commits ready to push to YOUR repository
+
+════════════════════════════════════════════════════════════════
+ SOLUTION: 2-STEP PROCESS (40 seconds total)
+════════════════════════════════════════════════════════════════
+
+STEP 1: CREATE GITHUB REPOSITORY (30 seconds)
+────────────────────────────────────────────────────────────────
+
+1. Open your browser
+2. Go to: https://github.com/new
+3. Fill in:
+   
+   Repository name: Adaptive-Rag-Resume-QA
+   
+   Description: Intelligent Resume Q&A Chatbot with RAG, Streamlit UI, and Docker deployment
+   
+   Visibility: ○ Public  (or Private if you prefer)
+   
+   ❌ DO NOT check "Add a README file"
+   ❌ DO NOT add .gitignore
+   ❌ DO NOT choose a license
+   
+4. Click: "Create repository"
+
+DONE! Now copy your repository URL (should be shown on next page)
+
+════════════════════════════════════════════════════════════════
+
+STEP 2: UPDATE REMOTE AND PUSH (10 seconds)
+────────────────────────────────────────────────────────────────
+
+Open PowerShell and run these commands:
+
+cd "C:\Users\pawar\OneDrive\Desktop\Rag Based project learning\Adaptive-Rag"
+
+git remote set-url origin https://github.com/tusharpawar1217/Adaptive-Rag-Resume-QA.git
+
+git push -u origin main
+
+════════════════════════════════════════════════════════════════
+
+ALTERNATIVE: If git remote set-url doesn't work:
+────────────────────────────────────────────────────────────────
+
+git remote remove origin
+git remote add origin https://github.com/tusharpawar1217/Adaptive-Rag-Resume-QA.git
+git push -u origin main
+
+════════════════════════════════════════════════════════════════
+
+WHAT GETS PUSHED:
+────────────────────────────────────────────────────────────────
+
+✅ Complete source code (FastAPI + LangGraph + Streamlit)
+✅ Docker deployment (Dockerfile + docker-compose.yml)
+✅ Setup scripts (setup_resume_qa.ps1)
+✅ README with API setup instructions
+✅ .env.example with all configurations
+✅ All improvements you made
+
+Total: ~2,500 lines of production code
+
+════════════════════════════════════════════════════════════════
+
+VERIFY IT WORKED:
+────────────────────────────────────────────────────────────────
+
+After pushing, check:
+
+git status
+# Should show: Your branch is up to date with 'origin/main'
+
+Then visit your repository:
+https://github.com/tusharpawar1217/Adaptive-Rag-Resume-QA
+
+You should see all your files!
+
+════════════════════════════════════════════════════════════════
+
+BOTH REPOSITORIES READY:
+────────────────────────────────────────────────────────────────
+
+✅ BhashaIQ:
+   https://github.com/tusharpawar1217/BhashaIQ
+
+⏳ Adaptive-Rag (after you push):
+   https://github.com/tusharpawar1217/Adaptive-Rag-Resume-QA
+
+════════════════════════════════════════════════════════════════
+
+START NOW:
+1. Go to: https://github.com/new
+2. Create repo: Adaptive-Rag-Resume-QA
+3. Run the commands above
+4. Done! 🎉

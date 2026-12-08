@@ -1,0 +1,102 @@
+════════════════════════════════════════════════════════════════
+ 🚀 HOW TO RUN ADAPTIVE-RAG
+════════════════════════════════════════════════════════════════
+
+OPTION 1: WITH DOCKER (EASIEST)
+────────────────────────────────────────────────────────────────
+
+STEP 1: Start Docker Desktop
+   • Press Windows key
+   • Type: Docker Desktop
+   • Click to open
+   • Wait until you see "Docker Desktop is running"
+
+STEP 2: Run the Application
+   • Double-click: START_APP.bat
+   
+   OR in PowerShell:
+   cd "C:\Users\pawar\OneDrive\Desktop\Rag Based project learning\Adaptive-Rag"
+   docker-compose up -d
+
+STEP 3: Access Application
+   • Web UI: http://localhost:8501
+   • API: http://localhost:8000/docs
+
+STEP 4: Stop Application (when done)
+   docker-compose down
+
+════════════════════════════════════════════════════════════════
+
+OPTION 2: WITHOUT DOCKER (MANUAL)
+────────────────────────────────────────────────────────────────
+
+Requirements:
+• Python 3.9+
+• MongoDB installed locally
+
+STEP 1: Install Dependencies
+   cd "C:\Users\pawar\OneDrive\Desktop\Rag Based project learning\Adaptive-Rag"
+   python -m venv venv
+   venv\Scripts\activate
+   pip install -r requirements.txt
+
+STEP 2: Start MongoDB
+   • Install MongoDB Community Edition if not installed
+   • Start MongoDB service:
+     - Windows: net start MongoDB
+     - Or: Start MongoDB service from Services app
+
+STEP 3: Update .env
+   • Change: MONGODB_URL=mongodb://localhost:27017
+   • (Should already be correct)
+
+STEP 4: Start Backend API (Terminal 1)
+   venv\Scripts\activate
+   python -m uvicorn src.main:app --reload --port 8000
+
+STEP 5: Start Streamlit UI (Terminal 2)
+   venv\Scripts\activate
+   streamlit run streamlit_app/home.py
+
+STEP 6: Access Application
+   • Web UI: http://localhost:8501
+   • API: http://localhost:8000/docs
+
+════════════════════════════════════════════════════════════════
+
+TROUBLESHOOTING
+────────────────────────────────────────────────────────────────
+
+ERROR: "Docker daemon not running"
+FIX: Start Docker Desktop and wait for it to fully start
+
+ERROR: "Port 8000/8501 already in use"
+FIX: 
+   netstat -ano | findstr :8000
+   taskkill /PID <PID> /F
+
+ERROR: "OpenAI API Error"
+FIX: Check .env file has correct OPENAI_API_KEY
+
+ERROR: "MongoDB connection failed"
+FIX: 
+   docker-compose restart mongodb
+   docker-compose logs mongodb
+
+════════════════════════════════════════════════════════════════
+
+QUICK COMMANDS
+────────────────────────────────────────────────────────────────
+
+Start:     docker-compose up -d
+Stop:      docker-compose down
+Restart:   docker-compose restart
+Logs:      docker-compose logs -f
+Status:    docker-compose ps
+
+════════════════════════════════════════════════════════════════
+
+START NOW:
+1. Open Docker Desktop
+2. Double-click START_APP.bat
+3. Access: http://localhost:8501

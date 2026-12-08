@@ -39,21 +39,24 @@ services:
       timeout: 10s
       retries: 3
 
-  streamlit:
-    build: .
-    container_name: adaptive-rag-streamlit
+  gradio:
+    build:
+      context: .
+      dockerfile: gradio_app/Dockerfile
+    container_name: adaptive-rag-gradio
     restart: unless-stopped
     ports:
-      - "8501:8501"
+      - "7860:7860"
     env_file:
       - .env
+    environment:
+      - API_BASE_URL=http://api:8000
     depends_on:
       - api
     volumes:
-      - ./streamlit_app:/app/streamlit_app
-    command: streamlit run streamlit_app/home.py --server.port 8501 --server.address 0.0.0.0
+      - ./gradio_app:/app/gradio_app
     healthcheck:
-      test: ["CMD", "curl", "-f", "http://localhost:8501"]
+      test: ["CMD", "curl", "-f", "http://localhost:7860"]
       interval: 30s
       timeout: 10s
       retries: 3

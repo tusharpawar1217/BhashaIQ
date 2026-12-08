@@ -1,0 +1,122 @@
+═══════════════════════════════════════════════════════════════
+ 🔑 API KEYS SETUP - QUICK REFERENCE
+═══════════════════════════════════════════════════════════════
+
+✅ REQUIRED: OpenAI API Key
+───────────────────────────────────────────────────────────────
+
+1. GET KEY:
+   → Go to: https://platform.openai.com/api-keys
+   → Sign up or login
+   → Click "Create new secret key"
+   → Name: Adaptive-RAG-Key
+   → COPY THE KEY (starts with sk-proj-...)
+   ⚠️  SAVE IT IMMEDIATELY - can't see it again!
+
+2. ADD CREDITS:
+   → Go to: https://platform.openai.com/account/billing
+   → Add payment method
+   → Add $5 minimum credit
+   → Wait 2-3 minutes
+
+3. ADD TO .ENV FILE:
+   → Open: .env
+   → Find: OPENAI_API_KEY=sk-your-api-key-here
+   → Replace with: OPENAI_API_KEY=sk-proj-YOUR_ACTUAL_KEY
+   → Save and close
+
+COST ESTIMATE:
+• Per query: ~$0.0001 (0.01 cents)
+• 1,000 queries: ~$0.10
+• 10,000 queries: ~$1.00
+• $5 credit lasts months!
+
+═══════════════════════════════════════════════════════════════
+
+⚙️ OPTIONAL: Tavily API Key (Web Search)
+───────────────────────────────────────────────────────────────
+
+1. GET KEY:
+   → Go to: https://tavily.com
+   → Sign up (free tier)
+   → Copy API key from dashboard
+
+2. ADD TO .ENV:
+   → TAVILY_API_KEY=tvly-your-key-here
+
+NOTE: System works fine WITHOUT Tavily!
+      Only needed if you want web search capability.
+
+═══════════════════════════════════════════════════════════════
+
+✅ START APPLICATION
+───────────────────────────────────────────────────────────────
+
+DOCKER (Recommended):
+   docker-compose up -d
+
+MANUAL:
+   Terminal 1: python -m uvicorn src.main:app --reload
+   Terminal 2: streamlit run streamlit_app/home.py
+
+ACCESS:
+   Web UI: http://localhost:8501
+   API Docs: http://localhost:8000/docs
+   Health: http://localhost:8000/health
+
+═══════════════════════════════════════════════════════════════
+
+🧪 TEST IT WORKS
+───────────────────────────────────────────────────────────────
+
+1. Health check:
+   curl http://localhost:8000/health
+
+2. Upload resume via API:
+   curl -X POST http://localhost:8000/rag/documents/upload \
+     -H "X-Description: My Resume" \
+     -F "file=@resume.pdf"
+
+3. Query via API:
+   curl -X POST http://localhost:8000/rag/query \
+     -H "Content-Type: application/json" \
+     -d '{"query": "What is my experience?", "session_id": "test"}'
+
+4. Use Web UI:
+   → Open: http://localhost:8501
+   → Create account
+   → Upload resume
+   → Ask questions!
+
+═══════════════════════════════════════════════════════════════
+
+❌ TROUBLESHOOTING
+───────────────────────────────────────────────────────────────
+
+ERROR: "OpenAI API Error: Incorrect API key"
+FIX: 
+  • Check .env has correct key
+  • No spaces before/after key
+  • No quotes around key
+  • Key should start with sk-proj- or sk-
+
+ERROR: "Insufficient credits"
+FIX:
+  • Add credits: https://platform.openai.com/account/billing
+  • Wait 2-3 minutes for activation
+
+ERROR: "Port already in use"
+FIX:
+  • Find process: netstat -ano | findstr :8000
+  • Kill it: taskkill /PID <PID> /F
+
+ERROR: "Docker not running"
+FIX:
+  • Open Docker Desktop
+  • Wait for it to start
+  • Try again
+
+═══════════════════════════════════════════════════════════════
+
+📚 FULL DOCUMENTATION: See README.md
+🚀 START NOW: Get OpenAI key from platform.openai.com/api-keys

@@ -1,13 +1,14 @@
-# Adaptive RAG - Agentic AI Chatbot
+# Adaptive RAG - Agentic AI Chatbot with FREE Gemini API
 
 [![Python 3.9+](https://img.shields.io/badge/Python-3.9+-blue.svg)](https://www.python.org/)
 [![FastAPI](https://img.shields.io/badge/FastAPI-Latest-green.svg)](https://fastapi.tiangolo.com/)
 [![LangGraph](https://img.shields.io/badge/LangGraph-0.5.4-orange.svg)](https://python.langchain.com/langgraph/)
-[![Qdrant](https://img.shields.io/badge/Qdrant-VectorDB-purple.svg)](https://qdrant.tech/)
+[![Gradio](https://img.shields.io/badge/Gradio-4.0+-red.svg)](https://gradio.app/)
+[![Gemini](https://img.shields.io/badge/Gemini-FREE-brightgreen.svg)](https://ai.google.dev/)
 
 ## 📋 Overview
 
-**Adaptive RAG** is an intelligent, end-to-end Retrieval-Augmented Generation (RAG) system powered by agentic AI architecture. It combines dynamic query routing, intelligent document retrieval, and advanced LLM capabilities to provide accurate, context-aware answers to user queries.
+**Adaptive RAG** is an intelligent, end-to-end Retrieval-Augmented Generation (RAG) system powered by agentic AI architecture. It uses **100% FREE Google Gemini API** and features a clean **Gradio chat interface**.
 
 The system intelligently adapts its retrieval strategy based on query type, utilizing indexed documents, general knowledge, or real-time web search to generate comprehensive responses. Built with a modular architecture using LangGraph for workflow orchestration and multiple storage backends for scalability.
 
@@ -17,48 +18,50 @@ The system intelligently adapts its retrieval strategy based on query type, util
 
 ### Prerequisites
 - ✅ Python 3.9+ (You need this)
-- ✅ Docker Desktop (Recommended)
-- ✅ OpenAI API Key ([Get one here](https://platform.openai.com/api-keys))
+- ✅ Docker Desktop (Required)
+- ✅ **FREE** Google Gemini API Key ([Get free here](https://aistudio.google.com/app/apikey))
 
 ### Setup Steps
 
-#### Step 1: Get OpenAI API Key (2 minutes)
-1. Go to: **https://platform.openai.com/api-keys**
-2. Sign up or log in
-3. Click **"Create new secret key"**
-4. Name it: `Adaptive-RAG-Key`
-5. **Copy the key** (starts with `sk-proj-...`)
-6. ⚠️ **Save it immediately** - you can't see it again!
-7. Add credits: https://platform.openai.com/account/billing (minimum $5)
+#### Step 1: Get FREE Gemini API Key (2 minutes)
+1. Go to: **https://aistudio.google.com/app/apikey**
+2. Sign in with Google account (free)
+3. Click **"Create API Key"**
+4. **Copy the key** (starts with `AIza...`)
+5. ⚠️ **Save it immediately**
 
-**Cost:** ~$0.0001 per query (very cheap!)
+**Cost:** 100% FREE! No credit card needed!
 
 #### Step 2: Configure Environment (1 minute)
 ```powershell
-# Copy template
-Copy-Item .env.example .env
-
-# Edit .env
+# Edit .env file
 notepad .env
 ```
 
-**Add your API key:**
+**Add your FREE API key:**
 ```env
-OPENAI_API_KEY=sk-proj-YOUR_ACTUAL_KEY_HERE
+GOOGLE_API_KEY=AIzaYOUR_ACTUAL_FREE_KEY_HERE
 ```
 
 **Save and close** (Ctrl+S, Alt+F4)
 
 #### Step 3: Start with Docker (2 minutes)
 ```powershell
-# Start all services (MongoDB, API, Streamlit)
-docker-compose up -d
+# Navigate to project
+cd "C:\Users\pawar\OneDrive\Desktop\Rag Based project learning\Adaptive-Rag"
 
-# Wait 15 seconds for services to start
+# Start all services (MongoDB, API, Gradio)
+docker-compose up -d --build
+
+# Wait 60 seconds for services to initialize
+Start-Sleep -Seconds 60
 ```
 
 #### Step 4: Access Application
-Open browser: **http://localhost:8501**
+```powershell
+# Open Gradio interface
+start http://localhost:7860
+```
 
 **That's it!** 🎉
 
@@ -66,26 +69,21 @@ Open browser: **http://localhost:8501**
 
 ## 🔑 API Keys Setup Guide
 
-### Required: OpenAI API Key
+### Required: Google Gemini API Key (FREE!)
 
 **Where to get:**
-1. Visit: https://platform.openai.com/api-keys
-2. Create account (free)
-3. Click "Create new secret key"
-4. Copy the key (format: `sk-proj-xxxxxxxxxxxxx`)
+1. Visit: https://aistudio.google.com/app/apikey
+2. Sign in with Google (free account)
+3. Click "Create API Key"
+4. Copy the key (format: `AIzaxxxxxxxxxxxxx`)
 5. Add to `.env` file
 
-**Add credits:**
-1. Go to: https://platform.openai.com/account/billing
-2. Add payment method
-3. Add minimum $5 credit
-4. Wait 2-3 minutes for activation
-
-**Pricing (GPT-4o-mini):**
-- Input: $0.150 per 1M tokens
-- Output: $0.600 per 1M tokens
-- **Per query cost:** ~$0.0001 (0.01 cents)
-- **1000 queries:** ~$0.10
+**Features:**
+- ✅ Completely FREE
+- ✅ No credit card required
+- ✅ 1500 requests per day free tier
+- ✅ Gemini 1.5 Flash model
+- ✅ Fast and reliable
 
 ### Optional: Tavily API Key (Web Search)
 
@@ -99,89 +97,19 @@ Open browser: **http://localhost:8501**
 
 ---
 
-## 🚀 Quick Start (5 Minutes)
+## 🎨 New Gradio Interface
 
-### Prerequisites
-- ✅ Python 3.9+ (You need this)
-- ✅ Docker Desktop (Recommended)
-- ✅ OpenAI API Key ([Get one here](https://platform.openai.com/api-keys))
+**What Changed:**
+- ❌ Removed Streamlit (had authentication errors)
+- ✅ Added Gradio (clean, modern chat UI)
+- ✅ Port changed: 8501 → 7860
+- ✅ No login required
+- ✅ Better document upload experience
 
-### Setup Steps
-
-#### Step 1: Get OpenAI API Key (2 minutes)
-1. Go to: **https://platform.openai.com/api-keys**
-2. Sign up or log in
-3. Click **"Create new secret key"**
-4. Name it: `Adaptive-RAG-Key`
-5. **Copy the key** (starts with `sk-proj-...`)
-6. ⚠️ **Save it immediately** - you can't see it again!
-7. Add credits: https://platform.openai.com/account/billing (minimum $5)
-
-**Cost:** ~$0.0001 per query (very cheap!)
-
-#### Step 2: Configure Environment (1 minute)
-```powershell
-# Copy template
-Copy-Item .env.example .env
-
-# Edit .env
-notepad .env
-```
-
-**Add your API key:**
-```env
-OPENAI_API_KEY=sk-proj-YOUR_ACTUAL_KEY_HERE
-```
-
-**Save and close** (Ctrl+S, Alt+F4)
-
-#### Step 3: Start with Docker (2 minutes)
-```powershell
-# Start all services (MongoDB, API, Streamlit)
-docker-compose up -d
-
-# Wait 15 seconds for services to start
-```
-
-#### Step 4: Access Application
-Open browser: **http://localhost:8501**
-
-**That's it!** 🎉
-
----
-
-## 🔑 API Keys Setup Guide
-
-### Required: OpenAI API Key
-
-**Where to get:**
-1. Visit: https://platform.openai.com/api-keys
-2. Create account (free)
-3. Click "Create new secret key"
-4. Copy the key (format: `sk-proj-xxxxxxxxxxxxx`)
-5. Add to `.env` file
-
-**Add credits:**
-1. Go to: https://platform.openai.com/account/billing
-2. Add payment method
-3. Add minimum $5 credit
-4. Wait 2-3 minutes for activation
-
-**Pricing (GPT-4o-mini):**
-- Input: $0.150 per 1M tokens
-- Output: $0.600 per 1M tokens
-- **Per query cost:** ~$0.0001 (0.01 cents)
-- **1000 queries:** ~$0.10
-
-### Optional: Tavily API Key (Web Search)
-
-**Where to get:**
-1. Visit: https://tavily.com
-2. Sign up (free tier available)
-3. Copy API key from dashboard
-4. Add to `.env`: `TAVILY_API_KEY=tvly-xxxxx`
-
-**Note:** System works without Tavily (uses indexed docs + general LLM)
+**Access URLs:**
+- **Gradio UI**: http://localhost:7860
+- **API Docs**: http://localhost:8000/docs
+- **Health Check**: http://localhost:8000/health
 
 ---
 
@@ -211,9 +139,10 @@ Open browser: **http://localhost:8501**
 - **Memory Management**: Full conversation context retention
 
 ### 🎨 User Interface
-- **Streamlit Web App**: Interactive chat interface with document upload
-- **File Support**: PDF and TXT document uploads
+- **Gradio Web App**: Modern chat interface with document upload
+- **File Support**: PDF, TXT, and MD document uploads
 - **Real-time Feedback**: Live chat with instant responses
+- **Backend Status**: Visual API connection status
 
 ### ⚡ API-First Architecture
 - **FastAPI Backend**: High-performance REST API
@@ -222,91 +151,22 @@ Open browser: **http://localhost:8501**
 
 ---
 
-## 🏗️ Architecture
-
-### System Components
-
-```
-┌─────────────────────────────────────────────────────────────────┐
-│                         User Interface                          │
-│  ┌──────────────��───────────────────────────────────────��───┐  │
-│  │  Streamlit Web Application                               │  │
-│  │  • Chat Interface                                        │  │
-│  │  • Document Upload (PDF, TXT)                            │  │
-│  │  • Session Management                                    │  │
-│  └──────────────────────────────────────────────────────────��  │
-└───────────────────────────────────────────��─────────────────────┘
-                            ↓
-┌────────────────────────────────────────────────��────────────────┐
-│                       FastAPI Backend                           │
-│  ┌──────────────────────────────────────────────────────────┐  │
-│  │  REST API Endpoints                                      │  │
-│  │  • POST /rag/query                                       │  │
-│  │  • POST /rag/documents/upload                            │  │
-│  └──────────────────────────────────────────────────────────┘  │
-└─────────────────────────────────────────────────────────────────┘
-                            ↓
-┌─────────────────────────────────────────────────────────────────┐
-│                    LangGraph Orchestration                      │
-│  ┌─────────┐  ┌──────────┐  ┌─────────┐  ┌──────────┐         │
-│  │ Query   │→ │ Classify │→ │ Router  │→ │ Pipeline │         │
-│  │ Analyze │  │ Query    │  │ Output  │  │ Exec     │         │
-│  └─────────┘  └──────────┘  └───��─────┘  └──────────┘         │
-└─────────────────────────────────────────────────────────────────┘
-                            ↓
-        ┌───────��──────────┬────────────────��─┬────────────────┐
-        ↓                  ↓                  ↓                ↓
-   ┌─────────┐       ┌──────────┐      ┌────────────┐   ┌──────────┐
-   │ Retriever│      │ General  │      │ Web Search │   │ Response │
-   │ (Index)  │      │ LLM      │      │ (Tavily)   │   │ Generator│
-   └─────────┘       └──────────┘      └────────────┘   └──────────┘
-        ↓                  ↓                  ↓                ↓
-        └──────────────────┬──────────────────┬────────────────┘
-                           ↓
-            ┌─────────────────────────────────┐
-            │   Response to User               │
-            └─────────────────────────────────┘
-```
-
-### Graph Nodes
-
-1. **query_analysis**: Analyzes and classifies incoming queries
-2. **retriever**: Retrieves relevant documents from vector store
-3. **grade**: Evaluates relevance of retrieved documents
-4. **rewrite**: Optimizes query for better retrieval results
-5. **generate**: Generates final response from context
-6. **web_search**: Performs real-time web search when needed
-7. **general_llm**: Provides general knowledge answers
-
----
-
 ## 📦 Project Structure
 
 ```
 AdaptiveRag/
 ├── src/                              # Main source code
-│   ��── main.py                       # FastAPI application entry point
+│   ├── main.py                       # FastAPI application entry point
 │   ├── api/                          # API routes and endpoints
 │   │   └── routes.py                 # RAG query and document upload endpoints
 │   ├── config/                       # Configuration management
 │   │   ├── settings.py               # Application settings
 │   │   └── prompts.yaml              # LLM prompts and system messages
-│   ├── core/                         # Core utilities
-│   │   ├── config.py                 # Core configuration
-│   │   └── logger.py                 # Logging setup
-│   ├── db/                           # Database layer
-│   │   └── mongo_client.py           # MongoDB client initialization
 │   ├── llms/                         # Language model integrations
-│   │   └── openai.py                 # OpenAI ChatGPT-4o initialization
+│   │   └── openai.py                 # Gemini ChatGoogleGenerativeAI
 │   ├── memory/                       # Chat memory management
 │   │   ├── chat_history_mongo.py     # MongoDB-backed chat history
 │   │   └── chathistory_in_memory.py  # In-memory chat history (fallback)
-│   ├── models/                       # Data models and schemas
-│   │   ├── state.py                  # Graph state definition
-│   │   ├── query_request.py          # Query request schema
-│   │   ├── grade.py                  # Relevance grade model
-│   │   ├── route_identifier.py       # Route classification model
-│   │   └── verification_result.py    # Answer verification model
 │   ├── rag/                          # RAG pipeline implementation
 │   │   ├── graph_builder.py          # LangGraph workflow construction
 │   │   ├── nodes.py                  # Graph node implementations
@@ -314,24 +174,16 @@ AdaptiveRag/
 │   │   ├── document_upload.py        # Document processing and upload
 │   │   └── reAct_agent.py            # ReAct agent setup
 │   └── tools/                        # Utility tools and functions
-│       ├── common_tools.py           # Shared utility functions
-│       └── graph_tools.py            # Graph routing and decision tools
 │
-├── streamlit_app/                    # Streamlit web application
-│   ├── home.py                       # Authentication and login page
-│   ├── pages/                        # Multi-page application
-│   │   └── chat.py                   # Chat interface and document upload
-│   └── utils/                        # Streamlit utilities
-│       └── api_client.py             # Backend API client
+├── gradio_app/                       # Gradio web application (NEW!)
+│   ├── app.py                        # Gradio chat interface
+│   └── Dockerfile                    # Gradio container configuration
 │
-├── README.md                         # This file
+├── docker-compose.yml                # Multi-container setup
 ├── requirements.txt                  # Python dependencies
-├── CODE_STYLE_GUIDE.md               # Code formatting standards
-├── QUICK_REFERENCE.md                # Quick reference guide
-├── README_FORMATTING.md              # Formatting documentation
-├── VERIFICATION_CHECKLIST.md         # QA verification checklist
-├── FORMATTING_SUMMARY.md             # Summary of code formatting
-└── DOCUMENTATION_INDEX.md            # Documentation navigation index
+├── README.md                         # This file
+├── RUN_GRADIO.md                     # Gradio-specific instructions
+└── FREE_API_KEYS_GUIDE.md            # Free API keys guide
 ```
 
 ---
@@ -347,33 +199,21 @@ http://localhost:8000
 **Process a RAG query and get intelligent response**
 
 ```http
-POST /rag/query
+POST /query
 Content-Type: application/json
 
 {
-  "query": "What is the main topic of the document?",
-  "session_id": "user_session_123"
+  "query": "What is the main topic of the document?"
 }
 ```
 
 **Response:**
 ```json
 {
-  "result": {
-    "type": "ai",
-    "content": "Based on the document, the main topic is..."
-  }
+  "answer": "Based on the document, the main topic is...",
+  "source": "index"
 }
 ```
-
-**Parameters:**
-- `query` (string, required): User's question or query
-- `session_id` (string, required): Unique session identifier for conversation tracking
-
-**Status Codes:**
-- `200`: Success
-- `400`: Invalid request format
-- `500`: Server error
 
 ---
 
@@ -381,178 +221,72 @@ Content-Type: application/json
 **Upload documents for RAG indexing**
 
 ```http
-POST /rag/documents/upload
-X-Description: Brief description of the document
+POST /upload
+Content-Type: multipart/form-data
 
 Form Data:
-- file: <PDF or TXT file>
+- files: <PDF, TXT, or MD file>
 ```
 
 **Response:**
 ```json
 {
-  "status": true
+  "status": "success",
+  "message": "Documents uploaded successfully"
 }
 ```
-
-**Headers:**
-- `X-Description` (string, required): Document description for context
-
-**Parameters:**
-- `file` (file, required): PDF or TXT file to upload (max size: depends on system)
 
 **Supported Formats:**
 - PDF (.pdf)
 - Plain Text (.txt)
-
-**Status Codes:**
-- `200`: Successfully uploaded and indexed
-- `400`: Invalid file type or missing description
-- `500`: Processing error
+- Markdown (.md)
 
 ---
 
 ## 📖 Usage Guide
 
-### 1. Prerequisites
+### Using Gradio Interface
 
-```bash
-# System Requirements
-- Python 3.9 or higher
-- MongoDB (local or cloud)
-- Qdrant vector database
-- OpenAI API key
-- Tavily API key (for web search)
-```
+#### Chat Tab
+1. Type your question in the text box
+2. Click "Send" or press Enter
+3. Get intelligent answers from your documents
+4. View conversation history
 
-### 2. Installation
+#### Upload Documents Tab
+1. Click "Select Files"
+2. Choose PDF, TXT, or MD files
+3. Click "Upload to RAG System"
+4. Wait for confirmation message
+5. Files are automatically indexed
 
-```bash
-# Clone the repository
-git clone https://github.com/tusharpawar1217/Adaptive-Rag-Resume-QA.git
-cd Adaptive-Rag-Resume-QA
+#### System Info Tab
+- View system configuration
+- Check backend status (🟢 Connected / 🔴 Unavailable)
+- See API endpoint details
 
-# Create virtual environment
-python -m venv venv
-source venv/bin/activate  # On Windows: venv\Scripts\activate
+### Using cURL
 
-# Install dependencies
-pip install -r requirements.txt
-```
-
-### 3. Environment Configuration
-
-**Copy the template:**
-```powershell
-Copy-Item .env.example .env
-```
-
-**Edit `.env` file:**
-```env
-# OpenAI Configuration (REQUIRED!)
-OPENAI_API_KEY=sk-proj-YOUR_ACTUAL_KEY_HERE
-
-# Tavily Search Configuration (OPTIONAL)
-TAVILY_API_KEY=your_tavily_api_key_here
-
-# Qdrant Configuration (OPTIONAL - uses FAISS by default)
-QDRANT_URL=http://localhost:6333
-QDRANT_API_KEY=your_qdrant_api_key
-
-# MongoDB Configuration (AUTO-CONFIGURED in Docker)
-MONGODB_URL=mongodb://mongodb:27017
-MONGODB_DB_NAME=adaptive_rag
-
-# Application Settings (OPTIONAL - defaults work fine)
-LOG_LEVEL=INFO
-CHUNK_SIZE=1000
-CHUNK_OVERLAP=150
-```
-
-**What you MUST change:**
-- ✅ `OPENAI_API_KEY` - Get from https://platform.openai.com/api-keys
-
-**What's optional:**
-- `TAVILY_API_KEY` - Only if you want web search
-- `QDRANT_URL` - System uses FAISS by default (no external DB needed)
-- `MONGODB_URL` - Docker handles this automatically
-
-### 4. Running the Application
-
-#### Option A: Docker (Recommended - Easiest)
-
-```powershell
-# Start all services (MongoDB, API, Streamlit)
-docker-compose up -d
-
-# Check status
-docker-compose ps
-
-# View logs
-docker-compose logs -f
-
-# Stop services
-docker-compose down
-```
-
-**Access:**
-- 🌐 **Web Interface:** http://localhost:8501
-- 📚 **API Docs:** http://localhost:8000/docs
-- ❤️ **Health Check:** http://localhost:8000/health
-
-#### Option B: Manual Start (Local Development)
-
-**Terminal 1 - Start FastAPI Backend:**
-```bash
-python -m uvicorn src.main:app --reload --host 0.0.0.0 --port 8000
-```
-
-**Terminal 2 - Start Streamlit Frontend:**
-```bash
-streamlit run streamlit_app/home.py
-```
-
-**Access:**
-- Web Interface: http://localhost:8501
-- API Documentation: http://localhost:8000/docs
-
-**Note:** You'll need MongoDB running separately for manual setup.
-
-### 5. Example Usage
-
-**Using the Web Interface:**
-1. Navigate to http://localhost:8501
-2. Create account or login
-3. Upload documents in the sidebar
-4. Start chatting in the main chat area
-
-**Using cURL:**
 ```bash
 # Upload a document
-curl -X POST http://localhost:8000/rag/documents/upload \
-  -H "X-Description: Sample document about Python" \
-  -F "file=@document.pdf"
+curl -X POST http://localhost:8000/upload \
+  -F "files=@document.pdf"
 
 # Query the RAG system
-curl -X POST http://localhost:8000/rag/query \
+curl -X POST http://localhost:8000/query \
   -H "Content-Type: application/json" \
-  -d '{
-    "query": "Tell me about Python",
-    "session_id": "user_123"
-  }'
+  -d '{"query": "Tell me about the document"}'
 ```
 
-**Using Python:**
+### Using Python
+
 ```python
 import requests
 
 # Query endpoint
 response = requests.post(
-    "http://localhost:8000/rag/query",
-    json={
-        "query": "What is Python?",
-        "session_id": "user_123"
-    }
+    "http://localhost:8000/query",
+    json={"query": "What is Python?"}
 )
 print(response.json())
 ```
@@ -561,16 +295,36 @@ print(response.json())
 
 ## 🔧 Configuration
 
+### Environment Variables
+
+```env
+# Google Gemini API (REQUIRED - FREE!)
+GOOGLE_API_KEY=AIzaYOUR_KEY_HERE
+
+# Tavily Search (OPTIONAL)
+TAVILY_API_KEY=tvly-YOUR_KEY_HERE
+
+# MongoDB (AUTO-CONFIGURED in Docker)
+MONGODB_URL=mongodb://mongodb:27017
+MONGODB_DB_NAME=adaptive_rag
+
+# Application Settings (OPTIONAL)
+LOG_LEVEL=INFO
+CHUNK_SIZE=1000
+CHUNK_OVERLAP=150
+```
+
 ### Key Configuration Files
 
-#### `config/settings.py`
+#### `src/llms/openai.py`
 ```python
-# Core application settings loaded from environment
-OPENAI_API_KEY           # OpenAI API authentication
-TAVILY_API_KEY          # Web search functionality
-QDRANT_URL              # Vector database endpoint
-QDRANT_API_KEY          # Vector database authentication
-MONGODB_URL             # Chat history database
+# Uses Google Gemini instead of OpenAI
+from langchain_google_genai import ChatGoogleGenerativeAI
+
+llm = ChatGoogleGenerativeAI(
+    model="gemini-1.5-flash",
+    google_api_key=os.getenv("GOOGLE_API_KEY")
+)
 ```
 
 #### `config/prompts.yaml`
@@ -581,170 +335,163 @@ Contains system prompts for:
 - **rewrite_prompt**: Query optimization
 - **generate_prompt**: Response generation
 
-### Query Routing Logic
-
-The system routes queries based on classification:
-
-```
-Query Classification
-├── "index" → Use retriever (indexed documents)
-├── "general" → Use general LLM (common knowledge)
-└── "search" → Use web search (real-time information)
-```
-
 ---
 
-## 🧪 Testing the API
+## 🧪 Testing
 
-### Using FastAPI Interactive Documentation
-
-1. Navigate to http://localhost:8000/docs
-2. Expand endpoint sections
-3. Click "Try it out"
-4. Enter test data
-5. Click "Execute"
-
-### Example Test Cases
-
-**Test 1: Simple Query**
-```json
-{
-  "query": "Hello, how are you?",
-  "session_id": "test_user_1"
-}
+### Check Services Status
+```powershell
+docker-compose ps
 ```
 
-**Test 2: Document-Based Query**
-```json
-{
-  "query": "What topics are covered in the uploaded document?",
-  "session_id": "test_user_1"
-}
+Expected output:
+```
+NAME                      STATUS
+adaptive-rag-mongodb      Up (healthy)
+adaptive-rag-api          Up (healthy)
+adaptive-rag-gradio       Up (healthy)
 ```
 
-**Test 3: General Knowledge Query**
-```json
-{
-  "query": "What is machine learning?",
-  "session_id": "test_user_1"
-}
+### View Logs
+```powershell
+# All services
+docker-compose logs -f
+
+# Gradio only
+docker-compose logs -f gradio
+
+# API only
+docker-compose logs -f api
 ```
 
----
-
-## 🔐 Security Considerations
-
-- Store API keys in `.env` file (never commit)
-- Use environment variables for sensitive data
-- Implement rate limiting for production
-- Validate all user inputs
-- Use HTTPS in production
-- Implement authentication/authorization
-- Secure MongoDB with proper credentials
+### Stop Services
+```powershell
+docker-compose down
+```
 
 ---
 
 ## 🚀 Deployment
 
-### Local Development
-```bash
-# Run development server with auto-reload
-python -m uvicorn src.main:app --reload
+### Docker Commands
+
+```powershell
+# Build and start
+docker-compose up -d --build
+
+# Restart services
+docker-compose restart
+
+# Stop services
+docker-compose down
+
+# Remove all data (caution!)
+docker-compose down -v
 ```
 
-### Production Deployment
-```bash
-# Run with production settings
-python -m uvicorn src.main:app --host 0.0.0.0 --port 8000 --workers 4
-```
-
-### Docker Support (Optional)
-Create `Dockerfile` and `docker-compose.yml` for containerized deployment.
-
 ---
 
-## 📊 Performance Optimization
-
-- **Document Chunking**: Configurable chunk size (1000 chars, 150 overlap)
-- **Vector Search**: Efficient similarity search with Qdrant
-- **Async Operations**: Non-blocking I/O for better throughput
-- **Caching**: Query results cached when applicable
-- **Batch Processing**: Document processing in batches
-
----
-
-## 🤝 Contributing
-
-Contributions are welcome! Please follow these steps:
-
-1. Fork the repository
-2. Create a feature branch (`git checkout -b feature/YourFeature`)
-3. Make changes following CODE_STYLE_GUIDE.md
-4. Commit with descriptive messages (`git commit -m 'feat: Add YourFeature'`)
-5. Push to your branch (`git push origin feature/YourFeature`)
-6. Open a Pull Request
-
-### Code Quality
-- Follow PEP 8 standards
-- Add docstrings to all functions
-- Write unit tests for new features
-- Update documentation
-- Run linting: `flake8 src/`
-
----
-
-## 📚 Technology Stack
+## 📊 Technology Stack
 
 | Component | Technology | Version |
 |-----------|-----------|---------|
+| **LLM** | Google Gemini | 1.5 Flash |
 | **LLM Framework** | LangChain | ~0.3.27 |
-| **Workflow Orchestration** | LangGraph | ~0.5.4 |
-| **Web Framework** | FastAPI | Latest |
-| **ASGI Server** | Uvicorn | Latest |
-| **UI Framework** | Streamlit | Latest |
-| **Vector Database** | Qdrant/FAISS | Latest |
-| **Chat Database** | MongoDB/InMemory | Latest |
-| **Document Processing** | LangChain Community | ~0.3.27 |
-| **LLM Provider** | OpenAI | ~0.3.28 |
+| **Workflow** | LangGraph | ~0.5.4 |
+| **Backend** | FastAPI | Latest |
+| **Frontend** | Gradio | 4.0+ |
+| **Vector DB** | Qdrant | Latest |
+| **Chat DB** | MongoDB | Latest |
 | **Web Search** | Tavily | Latest |
-| **Async DB** | Motor | Latest |
-| **Data Validation** | Pydantic | ~2.11.7 |
 
 ---
 
-## 📝 Documentation References
+## ⚡ Why Gradio Over Streamlit?
 
-- [CODE_STYLE_GUIDE.md](CODE_STYLE_GUIDE.md) - Comprehensive coding standards
-- [QUICK_REFERENCE.md](QUICK_REFERENCE.md) - Quick patterns and templates
-- [README_FORMATTING.md](README_FORMATTING.md) - Code formatting overview
-- [VERIFICATION_CHECKLIST.md](VERIFICATION_CHECKLIST.md) - QA checklist
-- [DOCUMENTATION_INDEX.md](DOCUMENTATION_INDEX.md) - Full documentation index
+| Feature | Gradio | Streamlit (Old) |
+|---------|--------|-----------------|
+| **Setup** | Zero config | Auth errors |
+| **Chat UI** | Native support | Custom build |
+| **Performance** | Lightweight | Heavier |
+| **API Integration** | Simple | Complex |
+| **User Experience** | Clean, modern | Outdated |
+| **Authentication** | Optional | Required (buggy) |
 
 ---
 
 ## ❓ FAQ
 
-**Q: How do I upload multiple documents?**  
-A: Upload one document at a time through the Streamlit interface. Each upload creates a new indexed collection.
+**Q: Why switch from OpenAI to Gemini?**  
+A: Gemini is 100% FREE with no credit card. OpenAI requires $5 minimum deposit.
 
-**Q: What's the maximum file size?**  
-A: Limited by system memory and Qdrant storage. Typical limit is 100MB per file.
+**Q: Why switch from Streamlit to Gradio?**  
+A: Streamlit had authentication errors and module import issues. Gradio is cleaner and built for AI chat.
+
+**Q: How many documents can I upload?**  
+A: No hard limit. System handles multiple documents efficiently.
 
 **Q: Can I use different LLM providers?**  
-A: Currently configured for OpenAI. You can modify `src/llms/openai.py` to use other providers.
+A: Yes, modify `src/llms/openai.py` to use other providers (OpenAI, Anthropic, etc.)
 
-**Q: How is conversation history stored?**  
-A: MongoDB stores all chat messages with timestamps and session IDs for full context retention.
+**Q: Is chat history saved?**  
+A: Yes, MongoDB stores all conversations with timestamps.
 
-**Q: Can I run this without web search?**  
-A: Yes, remove Tavily dependency. Queries will use index or general LLM only.
+**Q: Can I run without MongoDB?**  
+A: Yes, system will use in-memory chat history as fallback.
+
+---
+
+## 🐛 Troubleshooting
+
+### "API Unavailable" in Gradio
+```powershell
+# Check API logs
+docker-compose logs api
+
+# Restart API
+docker-compose restart api
+```
+
+### Port Already in Use
+```powershell
+# Stop all services
+docker-compose down
+
+# Check what's using the port
+netstat -ano | findstr :7860
+
+# Kill the process (replace PID)
+taskkill /PID <PID> /F
+
+# Start again
+docker-compose up -d
+```
+
+### Docker Build Fails
+```powershell
+# Clean Docker cache
+docker system prune -a
+
+# Rebuild
+docker-compose up -d --build
+```
+
+---
+
+## 📚 Additional Documentation
+
+- [RUN_GRADIO.md](RUN_GRADIO.md) - Gradio-specific instructions
+- [FREE_API_KEYS_GUIDE.md](FREE_API_KEYS_GUIDE.md) - Free API keys guide
+- [FRONTEND_OPTIONS.md](FRONTEND_OPTIONS.md) - Frontend comparison
+- [CODE_STYLE_GUIDE.md](CODE_STYLE_GUIDE.md) - Coding standards
+- [DOCUMENTATION_INDEX.md](DOCUMENTATION_INDEX.md) - Full documentation index
 
 ---
 
 ## 💬 Support & Contact
 
 For issues, questions, or suggestions:
-- Open an [Issue](https://github.com/dhruvsinghal09/Adaptive-Rag/issues)
+- Open an [Issue](https://github.com/tusharpawar1217/Adaptive-Rag/issues)
 - Check existing documentation
 - Review the code comments
 
@@ -753,53 +500,51 @@ For issues, questions, or suggestions:
 ## 🙏 Acknowledgments
 
 - Built with LangChain and LangGraph
-- Vector search powered by Qdrant
-- LLM capabilities by OpenAI
+- LLM powered by Google Gemini (FREE!)
+- Frontend powered by Gradio
+- Vector search by Qdrant
 - Web search by Tavily
-- UI powered by Streamlit
 - Thanks to the open-source community
 
 ---
 
 ## 📄 License
 
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
+This project is licensed under the MIT License.
 
 ---
 
 ## 👤 Author
 
-**Dhruv Singhal**
-- GitHub: [@dhruvsinghal09](https://github.com/dhruvsinghal09)
-- Project: [Adaptive RAG](https://github.com/dhruvsinghal09/Adaptive-Rag)
+**Tushar Pawar**
+- GitHub: [@tusharpawar1217](https://github.com/tusharpawar1217)
+- Project: [Adaptive RAG](https://github.com/tusharpawar1217/Adaptive-Rag)
 
 ---
 
 ## 📈 Project Status
 
 - ✅ Core RAG pipeline implemented
+- ✅ Switched to FREE Gemini API
+- ✅ **New Gradio frontend (replaced Streamlit)**
 - ✅ Document upload and indexing
 - ✅ Query routing (index/general/search)
 - ✅ MongoDB chat history
-- ✅ Streamlit web interface
-- ✅ Code formatted and documented
+- ✅ Docker deployment
 - 🚀 Production ready
 
 ---
 
-## 🗺️ Roadmap
+## 🗺️ Recent Updates
 
-- [ ] Enhanced context management
-- [ ] Multi-language support
-- [ ] Performance benchmarks
-- [ ] Extended LLM provider support
-- [ ] Advanced authentication
-- [ ] Real-time collaboration
-- [ ] Analytics dashboard
-- [ ] Cost optimization
+- **v2.0**: Switched from OpenAI to FREE Google Gemini API
+- **v2.1**: Replaced Streamlit with Gradio interface
+- **v2.2**: Fixed authentication and module errors
+- **v2.3**: Improved Docker configuration
 
 ---
 
-**Last Updated**: March 5, 2026  
-**Status**: ✅ Production Ready  
-**Documentation**: ✅ Comprehensive
+**Last Updated**: December 2, 2026  
+**Status**: ✅ Production Ready with FREE API  
+**Frontend**: ✅ Gradio (Clean & Modern)
+

@@ -3,8 +3,13 @@ Chat page for the Streamlit application.
 """
 
 import streamlit as st
+import sys
+from pathlib import Path
 
-from streamlit_app.utils.api_client import query_backend, document_upload_rag
+# Add parent directory to path for imports
+sys.path.insert(0, str(Path(__file__).parent.parent))
+
+from utils.api_client import query_backend, document_upload_rag
 
 # Configure page settings
 st.set_page_config(

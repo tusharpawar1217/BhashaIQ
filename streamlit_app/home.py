@@ -1,54 +1,45 @@
 """
-Home page for Streamlit authentication interface.
+Home page for Streamlit chat interface.
 """
-
-import logging
 
 import streamlit as st
 
-from utils.api_client import create_user, login_user, get_api_token
-
-# Hide sidebar for cleaner look
-hide_sidebar_style = """
-    <style>
-        [data-testid="stSidebarNav"] {
-            display: none;
-        }
-    </style>
-"""
-st.markdown(hide_sidebar_style, unsafe_allow_html=True)
-
-# Configure logging
-logging.basicConfig(
-    level=logging.INFO,
-    format="%(asctime)s - %(levelname)s - %(message)s",
-    filename="app.log",
-    filemode="a",
+st.set_page_config(
+    page_title="Adaptive RAG - Resume Q&A",
+    page_icon="💼",
+    layout="wide"
 )
-logger = logging.getLogger(__name__)
 
-st.set_page_config(page_title="LangGraph Chat - Login")
-
-st.title("🔐 Welcome to LangGraph Assistant")
-
-token = ""
-
-# Step 1: Fetch API token only once per session
+# Simple session initialization
 if "session_id" not in st.session_state:
-    token = get_api_token()
-    if token:
-        st.session_state["session_id"] = token
-        st.success("API token initialized.")
-    else:
-        st.error("Failed to initialize API token.")
-        st.stop()
+    import uuid
+    st.session_state["session_id"] = str(uuid.uuid4())
 
-# Step 2: Render login/signup form
-with st.form("auth_form"):
-    username = st.text_input("Username")
-    password = st.text_input("Password", type="password")
-    mode = st.radio("Choose action:", ["Login", "Create Account"])
-    submit = st.form_submit_button("Submit")
+st.title("💼 Adaptive RAG - Resume Q&A Assistant")
+st.markdown("### Upload your resume and ask questions!")
+
+st.info("👈 Use the sidebar to upload documents and navigate to the chat page.")
+
+st.markdown("""
+## How to Use:
+
+1. **Upload Resume**: Go to sidebar → Upload your resume (PDF or TXT)
+2. **Ask Questions**: Navigate to Chat page from sidebar
+3. **Get Answers**: Ask questions about your resume!
+
+## Example Questions:
+- What is my work experience?
+- What skills do I have?
+- Tell me about my education
+- What programming languages do I know?
+- Summarize my resume
+""")
+
+# Show session info
+with st.expander("ℹ️ Session Info"):
+    st.write(f"Session ID: `{st.session_state['session_id']}`")
+    st.write("Your session is active and ready!")
+
 
 # Step 3: Handle login/account creation
 if submit:
